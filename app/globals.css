@@ -1,0 +1,27 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f5f5f5;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.header {
+  background-color: #007acc;
+  color: white;
+  padding: 1rem;
+  margin-bottom: 2rem;
+}
+
+.status-box {
+  background-color: white;
+  border: 1px solid #ddd;
+  padding: 1rem;
+  margin-top: 2rem;
+  border-radius: 4px;
+}

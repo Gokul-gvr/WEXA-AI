@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: wexa-ai-app
+  labels:
+    app: wexa-ai
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: wexa-ai
+  template:
+    metadata:
+      labels:
+        app: wexa-ai
+    spec:
+      containers:
+      - name: wexa-ai
+        image: ghcr.io/gokul-gvr/wexa-ai:main
+        ports:
+        - containerPort: 3000
+        env:
+        - name: NODE_ENV
+          value: "production"
+        resources:
+          requests:
+            memory: "64Mi"
+            cpu: "50m"
+          limits:
+            memory: "128Mi"
+            cpu: "100m"
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 3000
+          initialDelaySeconds: 10
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 3000
+          initialDelaySeconds: 5
+          periodSeconds: 5
